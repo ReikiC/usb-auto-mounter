@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*~
+
+# macOS
+.DS_Store
+
+# Logs and runtime artifacts
+*.log
+tmp/
+*.tmp
+
+# Mapping file created in runtime (keep example but ignore generated copy)
+mapping.json
+
+# Systemd unit tmp files
+*.service.tmp
+
+# Testing / local scripts
+.history
+
+# Ignore local test simulate copying
+/test_simulate.sh

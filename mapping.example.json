@@ -1,0 +1,18 @@
+{
+  "slots": {
+    "001": {
+      "identity": "by-partuuid:1111-2222",
+      "dev": null,
+      "fstype": "vfat",
+      "mnt": "/mnt/001",
+      "label": "USB_STICK_1"
+    },
+    "002": {
+      "identity": "by-id:usb-12345678",
+      "dev": null,
+      "fstype": "ext4",
+      "mnt": "/mnt/002",
+      "label": "USB_STICK_2"
+    }
+  }
+}

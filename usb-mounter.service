@@ -1,0 +1,10 @@
+[Unit]
+Description=USB Mounter - re-mount devices based on persistent mapping
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/usb-mounter scan
+
+[Install]
+WantedBy=multi-user.target

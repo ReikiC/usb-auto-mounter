@@ -1,0 +1,10 @@
+# udev rules for usb-mounter
+# Place this under /etc/udev/rules.d/99-usb-mounter.rules
+
+# Match partitions on USB bus (sd* partitions and nvme partitions)
+SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ACTION=="add", KERNEL=="sd[a-z][0-9]", RUN+="/bin/sh -c 'systemd-run --no-block --unit=usb-mounter-add /usr/local/bin/usb-mounter add %E{DEVNAME} %E{ID_SERIAL_SHORT} %E{ID_FS_UUID} %E{ID_PART_ENTRY_UUID} %E{ID_FS_TYPE}'"
+SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ACTION=="remove", KERNEL=="sd[a-z][0-9]", RUN+="/bin/sh -c 'systemd-run --no-block --unit=usb-mounter-remove /usr/local/bin/usb-mounter remove %E{DEVNAME} %E{ID_SERIAL_SHORT} %E{ID_FS_UUID} %E{ID_PART_ENTRY_UUID}'"
+
+# fallback for NVMe partitions (e.g., nvme0n1p1)
+SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ACTION=="add", KERNEL=="nvme[0-9]n[0-9]p[0-9]", RUN+="/bin/sh -c 'systemd-run --no-block --unit=usb-mounter-add /usr/local/bin/usb-mounter add %E{DEVNAME} %E{ID_SERIAL_SHORT} %E{ID_FS_UUID} %E{ID_PART_ENTRY_UUID} %E{ID_FS_TYPE}'"
+SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ACTION=="remove", KERNEL=="nvme[0-9]n[0-9]p[0-9]", RUN+="/bin/sh -c 'systemd-run --no-block --unit=usb-mounter-remove /usr/local/bin/usb-mounter remove %E{DEVNAME} %E{ID_SERIAL_SHORT} %E{ID_FS_UUID} %E{ID_PART_ENTRY_UUID}'"
